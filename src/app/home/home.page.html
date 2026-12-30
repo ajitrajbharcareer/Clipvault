@@ -1,0 +1,223 @@
+@if (isLaunching) {
+  <div class="launch-splash" role="status" aria-label="ClipVault is loading">
+    <div class="splash-emblem">
+      <span class="splash-orbit"></span>
+      <span class="splash-mark"><ion-icon name="aperture-outline"></ion-icon></span>
+      <i></i>
+    </div>
+    <div class="splash-brand"><b>ClipVault</b><span>YOUR SPACE, IN MOTION</span></div>
+    <div class="splash-loader"><span></span></div>
+  </div>
+}
+
+<ion-header class="app-header ion-no-border">
+  <ion-toolbar>
+    <div class="topbar">
+      <button class="brand-lockup" type="button" (click)="selectTab('overview')" aria-label="ClipVault overview">
+        <span class="brand-mark"><ion-icon name="aperture-outline"></ion-icon></span>
+        <span class="brand-copy"><b>ClipVault</b><small>CREATIVE WORKSPACE</small></span>
+      </button>
+      <div class="topbar-divider"></div>
+      <div class="topbar-context"><span class="topbar-kicker">UI REFERENCE STUDIO</span><span>Build a better interface</span></div>
+      <div class="topbar-spacer"></div>
+      <span class="environment-pill"><i></i>{{ isNative ? 'NATIVE APP' : 'BROWSER PREVIEW' }}</span>
+      <span class="profile-avatar" aria-label="ClipVault demo workspace">CV</span>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="workspace-shell" [class.has-native-banner]="activeTab === 'ads' && isNative">
+    <aside class="sidebar" aria-label="Workspace sections">
+      <div class="workspace-switcher">
+        <span class="workspace-avatar">S</span>
+        <span><b>Studio workspace</b><small>Personal space</small></span>
+        <ion-icon name="chevron-down-outline"></ion-icon>
+      </div>
+      @for (group of ['Workspace', 'Library', 'Insights', 'Monetization']; track group) {
+        <div class="nav-group">
+          <span class="nav-group-title">{{ group }}</span>
+          @for (item of sections; track item.id) {
+            @if (item.group === group) {
+              <button class="side-nav-item" type="button" [class.active]="isActive(item.id)" (click)="selectTab(item.id)">
+                <ion-icon [name]="item.icon"></ion-icon><span>{{ item.label }}</span>
+                @if (item.id === 'ads') { <small>TEST</small> }
+              </button>
+            }
+          }
+        </div>
+      }
+      <div class="sidebar-footer">
+        <div class="sidebar-tip"><ion-icon name="sparkles-outline"></ion-icon><span><b>Made to explore</b><small>Reusable UI, ready to adapt.</small></span></div>
+        <span class="sidebar-version">CLIPVAULT UI KIT <b>02.0</b></span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-heading">
+        <div>
+          <div class="breadcrumb"><span>Studio</span><ion-icon name="chevron-forward-outline"></ion-icon><b>{{ activeSection.label }}</b></div>
+          <h1>{{ activeSection.title }}</h1>
+          <p>{{ activeSection.description }}</p>
+        </div>
+        @if (activeTab !== 'ads') {
+          <button class="heading-action" type="button" (click)="selectTab('forms')"><ion-icon name="add-outline"></ion-icon> Try a form</button>
+        }
+      </div>
+
+      @if (activeTab === 'overview') {
+        <section class="view-content overview-view" aria-label="Workspace overview">
+          <div class="welcome-panel">
+            <div class="welcome-copy">
+              <span class="welcome-label"><i></i> YOUR CREATIVE CONTROL CENTER</span>
+              <h2>Make room for<br><em>better ideas.</em></h2>
+              <p>Explore practical, reusable app interfaces—from live device info to charts, forms, media, and ad patterns.</p>
+              <button class="welcome-button" type="button" (click)="selectTab('components')">Explore the component kit <ion-icon name="arrow-forward-outline"></ion-icon></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true"><div class="welcome-orbit orbit-a"></div><div class="welcome-orbit orbit-b"></div><div class="welcome-orbit orbit-c"></div><span class="welcome-core"><ion-icon name="aperture-outline"></ion-icon></span><i class="orbit-spark spark-a"></i><i class="orbit-spark spark-b"></i></div>
+            <span class="welcome-coordinate">01 / 09 <i></i> SYSTEMS IN SYNC</span>
+          </div>
+
+          <div class="overview-grid">
+            <app-clock-card></app-clock-card>
+            <app-device-storage-card (openDetails)="selectTab('storage')"></app-device-storage-card>
+          </div>
+
+          <div class="overview-lower-grid">
+            <div class="overview-chart-stack">
+              <div class="section-title-row"><div><span class="eyebrow-label">A QUICK LOOK</span><h2>Patterns in motion</h2></div><button class="text-action" type="button" (click)="selectTab('charts')">All charts <ion-icon name="arrow-forward-outline"></ion-icon></button></div>
+              <div class="chart-grid overview-charts"><app-weekly-activity-chart></app-weekly-activity-chart><app-library-mix-chart></app-library-mix-chart></div>
+            </div>
+            <aside class="launch-card surface-card">
+              <div class="panel-heading"><div class="panel-heading-icon launch-icon"><ion-icon name="flash-outline"></ion-icon></div><div><h2>Jump back in</h2><p>Useful patterns, one tap away</p></div></div>
+              <button class="launch-row" type="button" (click)="selectTab('forms')"><span class="launch-row-icon"><ion-icon name="document-text-outline"></ion-icon></span><span><b>Build a form</b><small>Applications & contact</small></span><ion-icon name="arrow-forward-outline"></ion-icon></button>
+              <button class="launch-row" type="button" (click)="selectTab('tables')"><span class="launch-row-icon"><ion-icon name="list-outline"></ion-icon></span><span><b>Explore a data table</b><small>Filters, sorting & export</small></span><ion-icon name="arrow-forward-outline"></ion-icon></button>
+              <button class="launch-row" type="button" (click)="selectTab('ads')"><span class="launch-row-icon"><ion-icon name="megaphone-outline"></ion-icon></span><span><b>Preview ad formats</b><small>Native test placements</small></span><ion-icon name="arrow-forward-outline"></ion-icon></button>
+            </aside>
+          </div>
+          <div class="overview-note"><ion-icon name="information-circle-outline"></ion-icon><span>Activity and category charts use clearly labeled sample data. Device-wide storage is read from the native operating system.</span></div>
+        </section>
+      }
+
+      @if (activeTab === 'storage') {
+        <section class="view-content storage-view" aria-label="Device storage details">
+          <app-device-storage-card [detailed]="true" [refreshRequest]="storageRefreshRequest"></app-device-storage-card>
+          <div class="storage-info-grid">
+            <article class="surface-card storage-info-card"><span class="panel-heading-icon"><ion-icon name="hardware-chip-outline"></ion-icon></span><h2>What this number means</h2><p>The OS reports total and available device capacity. Used space is calculated as total minus available; it includes the system, other apps, and user files.</p></article>
+            <article class="surface-card storage-info-card"><span class="panel-heading-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></span><h2>Privacy by design</h2><p>ClipVault reads capacity metadata only. It does not enumerate, open, or upload files belonging to other apps.</p></article>
+          </div>
+        </section>
+      }
+
+      @if (activeTab === 'files') {
+        <section class="view-content files-view" aria-label="File and capture components">
+          <div class="capture-grid">
+            <app-qr-scanner-card [autoStart]="autoStartQrScanner" [scanRequest]="scannerRequest" (scanFinished)="onQrScanFinished()"></app-qr-scanner-card>
+            <app-file-upload-card [pickerRequest]="filePickerRequest" [uploadAfterPickRequest]="fileUploadRequest"></app-file-upload-card>
+            <app-camera-card [captureRequest]="photoCaptureRequest" [selfieRequest]="selfieRequest" [choosePhotoRequest]="photoPickerRequest" [uploadRequest]="photoUploadRequest" [uploadAfterCaptureRequest]="photoUploadAfterCaptureRequest"></app-camera-card>
+            <app-screen-capture-card [captureRequest]="screenCaptureRequest" [saveRequest]="screenshotSaveRequest" [captureAndSaveRequest]="screenshotCaptureAndSaveRequest"></app-screen-capture-card>
+          </div>
+          <div class="section-title-row subview-title"><div><span class="eyebrow-label">AUTHORIZED MEDIA</span><h2>Direct link form</h2></div></div>
+          <app-direct-download-card></app-direct-download-card>
+        </section>
+      }
+
+      @if (activeTab === 'media') {
+        <section class="view-content media-view" aria-label="Media player components">
+          <div class="player-grid">
+            <app-media-player-card kind="video" [recordVideoRequest]="videoRecordRequest" [chooseVideoRequest]="videoChooseRequest" [uploadRequest]="videoUploadRequest" [downloadRequest]="videoDownloadRequest" [uploadAfterPickRequest]="videoUploadAfterPickRequest"></app-media-player-card>
+            <app-media-player-card kind="audio" [chooseAudioRequest]="audioChooseRequest" [recordVoiceRequest]="audioRecordRequest" [stopVoiceRequest]="audioStopRequest" [uploadRequest]="audioUploadRequest" [downloadRequest]="audioDownloadRequest" [recordDurationMs]="audioRecordDurationMs" [uploadAfterPickRequest]="audioUploadAfterPickRequest" [uploadAfterRecordRequest]="audioUploadAfterRecordRequest"></app-media-player-card>
+          </div>
+          <app-collection-carousel></app-collection-carousel>
+        </section>
+      }
+
+      @if (activeTab === 'live') {
+        <section class="view-content live-view" aria-label="Live classroom">
+          @defer (on immediate) {
+            <app-live-classroom-card [initialRoomId]="liveRoomId"></app-live-classroom-card>
+          } @placeholder {
+            <article class="surface-card">Loading live classroom…</article>
+          }
+        </section>
+      }
+
+      @if (activeTab === 'charts') {
+        <section class="view-content charts-view" aria-label="Charts and data components">
+          <div class="chart-grid charts-page-grid">
+            <app-weekly-activity-chart></app-weekly-activity-chart>
+            <app-library-mix-chart></app-library-mix-chart>
+            <app-storage-trend-chart></app-storage-trend-chart>
+          </div>
+          <div class="chart-footnote"><ion-icon name="information-circle-outline"></ion-icon> Sample chart values are illustrative. The real device storage card is on the Storage tab.</div>
+        </section>
+      }
+
+      @if (activeTab === 'forms') {
+        <section class="view-content forms-view" aria-label="Form components"><app-form-showcase [voiceAuthAction]="googleAuthAction" [voiceAuthRequest]="googleAuthActionRequest"></app-form-showcase></section>
+      }
+
+      @if (activeTab === 'tables') {
+        <section class="view-content tables-view" aria-label="Table components"><app-table-showcase [voiceSearchTerm]="tableSearchTerm" [voiceSearchRequest]="tableSearchRequest" [openVoiceSearchMatch]="openTableMatch" [voiceAction]="tableVoiceAction" [voiceActionRequest]="tableVoiceActionRequest"></app-table-showcase></section>
+      }
+
+      @if (activeTab === 'ads') {
+        <section class="view-content ads-view" aria-label="Ad formats"><app-ad-showcase></app-ad-showcase></section>
+      }
+
+      @if (activeTab === 'components') {
+        <section class="view-content components-view" aria-label="Reusable interface components">
+          <div class="component-grid"><app-slider-progress-card></app-slider-progress-card><app-quick-actions-card (navigateToSection)="selectTab($event)"></app-quick-actions-card></div>
+          <app-collection-carousel></app-collection-carousel>
+          <div class="component-export-row"><div><b>Spreadsheet export</b><small>Generate an Excel-compatible sample CSV.</small></div><app-export-button label="Export sample data" variant="quiet"></app-export-button></div>
+        </section>
+      }
+    </main>
+
+    <nav class="mobile-tabbar" aria-label="Mobile sections">
+      @for (id of primaryMobileSections; track id) {
+        @if (sectionById(id); as item) {
+          <button type="button" [class.active]="isActive(item.id)" (click)="selectTab(item.id)" [attr.aria-current]="isActive(item.id) ? 'page' : null">
+            <ion-icon [name]="item.icon"></ion-icon><span>{{ item.label }}</span>
+          </button>
+        }
+      }
+      <button type="button" [class.active]="mobileMoreOpen || extraMobileSections.includes(activeTab)" (click)="toggleMoreMenu()" [attr.aria-expanded]="mobileMoreOpen">
+        <ion-icon name="ellipsis-horizontal-outline"></ion-icon><span>More</span>
+      </button>
+      @if (mobileMoreOpen) {
+        <div class="mobile-more-menu">
+          @for (id of extraMobileSections; track id) {
+            @if (sectionById(id); as item) {
+              <button type="button" [class.active]="isActive(item.id)" (click)="selectTab(item.id)"><ion-icon [name]="item.icon"></ion-icon>{{ item.label }}</button>
+            }
+          }
+        </div>
+      }
+    </nav>
+  </div>
+  @if (!isVoiceAssistantOpen) {
+    <button
+      slot="fixed"
+      class="voice-assistant-fab"
+      type="button"
+      (click)="openVoiceAssistant()"
+      aria-label="Ask ClipVault for voice help">
+      <ion-icon name="mic-outline"></ion-icon>
+    </button>
+  }
+  @if (isVoiceAssistantOpen) {
+    <section slot="fixed" class="voice-assistant-orb-panel" id="voice-assistant-panel" aria-label="ClipVault voice assistant" aria-live="polite">
+      <button class="voice-assistant-close" type="button" (click)="closeVoiceAssistant()" aria-label="Close voice assistant"><ion-icon name="close-outline"></ion-icon></button>
+      <div class="voice-assistant-orb" [class.listening]="isListening" [class.error]="voiceError" role="img" [attr.aria-label]="isListening ? 'ClipVault is listening' : 'ClipVault voice assistant'">
+        <span class="voice-orb-glow"></span><ion-icon [name]="isListening ? 'mic-outline' : 'sparkles-outline'"></ion-icon>
+      </div>
+      <b class="voice-assistant-prompt">How can I help you?</b>
+      <p class="voice-assistant-answer" [class.error]="voiceError" role="status">{{ voiceAnswer }}</p>
+      @if (voiceQuestion) {
+        <p class="voice-assistant-question">{{ voiceQuestion }}</p>
+      }
+      <small>Try “take selfie”, “open scanner”, “upload a file”, or “show Rohan’s data”.</small>
+    </section>
+  }
+</ion-content>

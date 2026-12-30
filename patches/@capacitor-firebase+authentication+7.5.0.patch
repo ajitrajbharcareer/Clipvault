@@ -1,0 +1,20 @@
+diff --git a/node_modules/@capacitor-firebase/authentication/android/.gradle/nb-cache/trust/998E9125CB3450CBBF6E8AA53D2CAF128237051C7B614D0B9D35A6F044FDA878 b/node_modules/@capacitor-firebase/authentication/android/.gradle/nb-cache/trust/998E9125CB3450CBBF6E8AA53D2CAF128237051C7B614D0B9D35A6F044FDA878
+new file mode 100644
+index 0000000..94f44bf
+--- /dev/null
++++ b/node_modules/@capacitor-firebase/authentication/android/.gradle/nb-cache/trust/998E9125CB3450CBBF6E8AA53D2CAF128237051C7B614D0B9D35A6F044FDA878
+@@ -0,0 +1 @@
++97656064C9C99527F383991A07360A9E421CC726D4CE26EE85A68496623FB129
+diff --git a/node_modules/@capacitor-firebase/authentication/android/build.gradle b/node_modules/@capacitor-firebase/authentication/android/build.gradle
+index 9a85613..47981fb 100644
+--- a/node_modules/@capacitor-firebase/authentication/android/build.gradle
++++ b/node_modules/@capacitor-firebase/authentication/android/build.gradle
+@@ -38,7 +38,7 @@ android {
+     buildTypes {
+         release {
+             minifyEnabled false
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+         }
+     }
+     lintOptions {

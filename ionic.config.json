@@ -1,0 +1,5 @@
+{
+  "name": "ClipVault",
+  "type": "angular",
+  "integrations": { "capacitor": {} }
+}
