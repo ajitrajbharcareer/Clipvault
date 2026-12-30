@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "99217859267",
+    "project_id": "clipvoult-dda5b",
+    "storage_bucket": "clipvoult-dda5b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:99217859267:android:a180c653d6d7d82676f876",
+        "android_client_info": {
+          "package_name": "com.ajitrajbhar.clipvault"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "99217859267-ko7pu6pithqbj7rhutnal4vck02vvknt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ajitrajbhar.clipvault",
+            "certificate_hash": "ad28018eb77dcd807ecb285ec70659833dca476d"
+          }
+        },
+        {
+          "client_id": "99217859267-ebocunogvtofee76hv00jllgaivnrqcl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAB-9F7n7qfuQocCm8gcwvdtdMWsQeJGDo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "99217859267-ebocunogvtofee76hv00jllgaivnrqcl.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "99217859267-ne6cdn19sg7e58elil40psubrgqoen0b.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ajitrajbhar.clipvault"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
